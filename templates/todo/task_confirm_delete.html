@@ -3,11 +3,6 @@
 
 {% block content %}
 <h1>Delete Task</h1>
-<p>Are you sure you want to delete "<strong>{{ object.content }}</strong>"?</p>
-
-<form method="post">
-    {% csrf_token %}
-    <button type="submit" class="btn btn-danger">Delete</button>
-    <a href="{% url 'todo:home' %}" class="btn btn-secondary">Cancel</a>
-</form>
+{% url 'todo:home' as cancel_url %}
+{% include 'includes/confirm_delete.html' with cancel_url=cancel_url %}
 {% endblock %}
