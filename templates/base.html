@@ -1,0 +1,19 @@
+{% load static %}
+{% load django_bootstrap5 %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Todo List{% endblock %}</title>
+  {% bootstrap_css %}
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+{% include 'includes/navbar.html' %}
+<div class="content">
+  {% block content %}
+  {% endblock %}
+</div>
+{% bootstrap_javascript %}
+</body>
+</html>
