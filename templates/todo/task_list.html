@@ -19,11 +19,14 @@
             {% endif %}
         </div>
         <div>
-            {% if task.is_done %}
-                <a href="{% url 'todo:task_toggle' task.pk %}" class="btn btn-secondary">Undo</a>
-            {% else %}
-                <a href="{% url 'todo:task_toggle' task.pk %}" class="btn btn-success">Complete</a>
-            {% endif %}
+            <form method="post" action="{% url 'todo:task_toggle' task.pk %}" class="d-inline">
+                {% csrf_token %}
+                {% if task.is_done %}
+                    <button type="submit" class="btn btn-secondary">Undo</button>
+                {% else %}
+                    <button type="submit" class="btn btn-success">Complete</button>
+                {% endif %}
+            </form>
         </div>
     </div>
 
