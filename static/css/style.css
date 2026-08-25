@@ -1,0 +1,23 @@
+body {
+    background-color: #fff;
+}
+
+.sidebar {
+    min-height: 100vh;
+    border-right: 1px solid #dee2e6;
+}
+
+.sidebar a {
+    display: block;
+    padding: 16px 20px;
+    font-size: 18px;
+}
+
+.task-block {
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
+}
+
+.deadline {
+    color: #a94442;
+}
