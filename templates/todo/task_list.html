@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}TODO list{% endblock %}
+
+{% block content %}
+<div class="header-row">
+    <h1>TODO list</h1>
+    <a href="{% url 'todo:task_create' %}" class="btn btn-primary">Add task</a>
+</div>
+
+{% for task in tasks %}
+<div class="task">
+    <div class="task-header">
+        <div>
+            <span class="task-title">{{ task.content }}</span>
+            {% if task.is_done %}
+                <span class="status-done">Done</span>
+            {% else %}
+                <span class="status-not-done">Not done</span>
+            {% endif %}
+        </div>
+        <div>
+            <form method="post" action="{% url 'todo:task_toggle' task.pk %}" class="d-inline">
+                {% csrf_token %}
+                {% if task.is_done %}
+                    <button type="submit" class="btn btn-secondary">Undo</button>
+                {% else %}
+                    <button type="submit" class="btn btn-success">Complete</button>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <p class="task-meta">
+        Created: {{ task.create_at|date:"F j, Y, g:i a" }}
+        {% if task.deadline %}
+            <span class="deadline">Deadline: {{ task.deadline|date:"F j, Y, g:i a" }}</span>
+        {% endif %}
+    </p>
+
+    <p class="tags-line">
+        Tags:
+        {% for tag in task.tags.all %}{{ tag.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        <a href="{% url 'todo:task_update' task.pk %}" class="link">Update</a>
+        <a href="{% url 'todo:task_delete' task.pk %}" class="link">Delete</a>
+    </p>
+</div>
+{% empty %}
+<p>No tasks yet.</p>
+{% endfor %}
+{% endblock %}

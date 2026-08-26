@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}{% if form.instance.pk %}Update Tag{% else %}Add Tag{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Update Tag{% else %}Add Tag{% endif %}</h1>
+{% url 'todo:tag_list' as cancel_url %}
+{% include 'includes/model_form.html' with cancel_url=cancel_url %}
+{% endblock %}

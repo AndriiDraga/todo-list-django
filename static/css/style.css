@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #212529;
+    background-color: #fff;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 180px;
+    height: 100vh;
+    background: #fff;
+    border-right: 1px solid #dee2e6;
+}
+
+.sidebar a {
+    display: block;
+    padding: 18px 24px;
+    color: #0d6efd;
+    text-decoration: none;
+    font-size: 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar a:hover {
+    background: #f8f9fa;
+}
+
+.content {
+    margin-left: 180px;
+    padding: 40px;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header-row h1 {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.task {
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.task-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.status-done {
+    color: #198754;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.status-not-done {
+    color: #dc3545;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.task-meta {
+    color: #495057;
+    margin: 8px 0;
+}
+
+.deadline {
+    color: #a94442;
+    margin-left: 8px;
+}
+
+.tags-line {
+    color: #6c757d;
+}
+
+.link {
+    color: #0d6efd;
+    text-decoration: none;
+    margin-left: 12px;
+    font-size: 15px;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 10px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+form p {
+    margin: 14px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
